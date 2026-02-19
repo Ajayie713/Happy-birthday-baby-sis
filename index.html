@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Sister Miracle</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+font-family:'Poppins',sans-serif;
+background:linear-gradient(135deg,BLUE,BLUE,red);
+display:flex;
+justify-content:center;
+align-items:center;
+perspective:1200px;
+}
+
+/* ENVELOPE */
+
+.envelope-wrapper{
+position:absolute;
+width:100%;
+height:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,BLUE,GOLD);
+cursor:pointer;
+z-index:20;
+}
+
+.envelope{
+width:320px;
+height:220px;
+position:relative;
+background:#fff;
+border-radius:10px;
+box-shadow:0 20px 60px rgba(0,0,0,0.4);
+transform-style:preserve-3d;
+}
+
+.flap{
+position:absolute;
+width:100%;
+height:100%;
+background:blue;
+clip-path:polygon(0 0,100% 0,50% 55%);
+transform-origin:top;
+transition:1.2s ease;
+}
+
+.open .flap{
+transform:rotateX(-260deg);
+}
+
+.envelope-text{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+font-family:'Great Vibes',cursive;
+font-size:28px;
+color:black;
+text-align:center;
+}
+
+/* MAIN PAGE */
+
+.main{
+position:absolute;
+width:100%;
+height:100%;
+overflow-y:auto;
+padding:40px 20px;
+text-align:center;
+background:linear-gradient(to bottom,#ffdee9,#b5fffc);
+opacity:0;
+transition:1.5s;
+}
+
+.show{
+opacity:1;
+z-index:10;
+}
+
+h1{
+font-family:'Palatino Linotype', 'Book Antiqua', serif;
+font-size:65px;
+color:#ff2e63;
+margin-bottom:10px;
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{ text-shadow:0 0 10px #ff4e50;}
+to{ text-shadow:0 0 35px #ff85a2;}
+}
+
+.name{
+font-size:45px;
+margin-bottom:20px;
+}
+
+.typing{
+font-size:22px;
+max-width:800px;
+margin:20px auto;
+line-height:1.8;
+color:#333;
+min-height:120px;
+}
+
+
+
+/* SLIDESHOW */
+
+.slideshow{
+width:300px;
+height:350px;
+margin:20px auto;
+position:relative;
+overflow:hidden;
+border-radius:20px;
+box-shadow:0 10px 40px rgba(0,0,0,0.3);
+}
+
+
+@keyframes slideShow{
+0%{opacity:0;}
+5%{opacity:1;}
+25%{opacity:1;}
+30%{opacity:0;}
+100%{opacity:0;}
+}
+
+/* CINEMATIC VIDEO STYLE */
+
+.video-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:25px;
+margin-top:40px;
+}
+
+.video-box{
+position:relative;
+overflow:hidden;
+border-radius:20px;
+box-shadow:0 15px 40px rgba(0,0,0,0.4);
+opacity:0;
+transform:translateY(40px);
+animation:fadeUp 2s forwards;
+}
+
+.video-box:nth-child(1){animation-delay:0.5s;}
+.video-box:nth-child(2){animation-delay:1s;}
+.video-box:nth-child(3){animation-delay:1.5s;}
+.video-box:nth-child(4){animation-delay:2s;}
+
+@keyframes fadeUp{
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+.video-box video{
+width:100%;
+height:100%;
+object-fit:cover;
+transition:transform 8s ease;
+}
+
+.video-box:hover video{
+transform:scale(1.1);
+}
+
+/* Slow cinematic zoom automatically */
+.video-box video{
+animation:slowZoom 20s infinite alternate;
+}
+
+@keyframes slowZoom{
+from{transform:scale(1);}
+to{transform:scale(1.08);}
+}
+
+/* CINEMATIC VIDEO STYLE */
+
+.video-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:25px;
+margin-top:40px;
+}
+
+.video-box{
+position:relative;
+overflow:hidden;
+border-radius:20px;
+box-shadow:0 15px 40px rgba(0,0,0,0.4);
+opacity:0;
+transform:translateY(40px);
+animation:fadeUp 2s forwards;
+}
+
+.video-box:nth-child(1){animation-delay:0.5s;}
+.video-box:nth-child(2){animation-delay:1s;}
+.video-box:nth-child(3){animation-delay:1.5s;}
+.video-box:nth-child(4){animation-delay:2s;}
+
+@keyframes fadeUp{
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+.video-box video{
+width:100%;
+height:100%;
+object-fit:cover;
+transition:transform 8s ease;
+}
+
+.video-box:hover video{
+transform:scale(1.1);
+}
+
+/* Slow cinematic zoom automatically */
+.video-box video{
+animation:slowZoom 20s infinite alternate;
+}
+
+@keyframes slowZoom{
+from{transform:scale(1);}
+to{transform:scale(1.08);}
+}
+
+/* Romantic overlay text */
+
+.video-text{
+position:absolute;
+bottom:0;
+width:100%;
+padding:15px;
+background:linear-gradient(to top,rgba(0,0,0,0.7),transparent);
+color:white;
+font-size:18px;
+text-align:center;
+font-weight:500;
+letter-spacing:1px;
+}
+
+
+video{
+width:100%;
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,0.3);
+transition:0.5s;
+}
+
+video:hover{
+transform:scale(1.03);
+}
+
+/* LOVE LANGUAGES */
+
+@keyframes fadeIn{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+/* HEARTS */
+
+.heart{
+position:absolute;
+width:20px;
+height:20px;
+background:red;
+transform:rotate(45deg);
+animation:float 6s linear infinite;
+opacity:0.7;
+}
+
+.heart::before,
+.heart::after{
+content:'';
+position:absolute;
+width:20px;
+height:20px;
+background:red;
+border-radius:50%;
+}
+
+.heart::before{top:-10px;}
+.heart::after{left:-10px;}
+
+@keyframes float{
+0%{transform:translateY(100vh) rotate(45deg);}
+100%{transform:translateY(-10vh) rotate(45deg);}
+}
+
+
+
+@keyframes fall{
+0%{transform:translateY(-10vh);}
+100%{transform:translateY(110vh);}
+}
+
+/* SPARKLES */
+
+.sparkle{
+position:absolute;
+width:5px;
+height:5px;
+background:white;
+border-radius:50%;
+animation:sparkle 2s infinite alternate;
+}
+
+@keyframes sparkle{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+
+@media(max-width:600px){
+h1{font-size:45px;}
+.name{font-size:30px;}
+}
+
+</style>
+</head>
+<body>
+
+<div class="envelope-wrapper" onclick="openLetter()">
+<div class="envelope">
+<div class="flap"></div>
+<div class="envelope-text">Click To Open The Surprise❤️</div>
+</div>
+</div>
+
+<div class="main" id="mainPage">
+
+<h1>HAPPY BIRTHDAY MIRACLE🎉 </h1>
+<div class="name">Happy Birthday to my Precious Baby Sister 🎉💖</div>
+<p>From the moment you came into this world, you brought a kind of light that words can’t fully describe. Watching you grow has been one of the greatest joy of my life. You are not just my little sister — you are my forever friend, my safe place, my laughter partner and one of the biggest blessings I will ever have.
+                 </p>
+      <p>You have this beautiful way of making everything brighter just by being yourself. Your smile can melt the hardest days, your laughter is pure magic and your heart… oh, your heart is something truly special. You are kind in a way that feels rare, strong in ways you probably don’t even realize yet.</p>
+      
+
+
+
+<div class="typing" id="typingText"></div>
+
+<div class="Image">
+<img src="WhatsApp Image 2026-02-19 at 12.37.24 PM.jpeg">
+<img src="WhatsApp Image 2026-02-19 at 12.37.28 PM.jpeg">
+<img src="WhatsApp Image 2026-02-19 at 12.37.25 PM.jpeg">
+<img src="WhatsApp Image 2026-02-19 at 12.37.23 PM.jpeg">
+
+            <P>As you celebrate another year today, I want you to know how proud I am of the person you are becoming. You are growing into someone brave, intelligent, compassionate and full of dreams. Never doubt your worth. Never shrink yourself for anyone. You are meant to shine boldly and beautifully in this world. I pray this new year of your life brings you endless happiness, unforgettable adventures, success in everything you touch and love that surrounds you always. May your dreams chase you as much as you chase them. May your heart stay soft, your mind stay sharp, and your spirit stay unbreakable.
+                <p>No matter how old you get, you will always be my baby sister — the one I’ll protect, support and cheer for forever. I will always be here for you, through every high and every low, through every laugh and every tear. That’s a promise. </p>
+            <p><b>HAPPY BIRTHDAY,MY SWEET SISTER❤️<br> MAY THIS YEAR BE YOUR MOST BEAUTIFUL ONE YET. 💕🎂✨❤️</b></p></p>
+
+</div>
+
+<div class="video-grid">
+
+<div class="video-box">
+    <video autoplay muted loop playsinline>
+
+<source src="WhatsApp Video 2026-02-19 at 12.30.55 PM.mp4" type="video/mp4">
+</video>
+<div class="video-text">Happy Birthday, My Beautiful SISTER❤️ 🎉 </div>
+</div>
+<div class="video-box">
+    <video autoplay muted loop playsinline>
+
+<source src="WhatsApp Video 2026-02-19 at 12.31.04 PM.mp4" type="video/mp4">
+</video>
+<div class="video-text"> Joyeux anniversaire, ma sœur chérie !🎂💕</div>
+</div>
+
+<div class="video-box">
+<video autoplay muted loop playsinline>
+
+<source src="WhatsApp Video 2026-02-19 at 12.37.22 PM.mp4" type="video/mp4">
+</video>
+<div class="video-text"> ¡Feliz cumpleaños, mi querida hermana!🎂✨</div>
+</div>
+
+<div class="video-box">
+<video autoplay muted loop playsinline>
+<source src="WhatsApp Video 2026-02-19 at 12.37.27 PM.mp4" type="video/mp4">
+</video>
+<div class="video-text"> E ku ọjọ́ ìbí, arábìnrin mi ọ̀wọ́n!🎉💛</div>
+</div>
+</div>
+
+<audio id="bgMusic" src="Simi_Ft_Adekunle_Gold_And_DeJa_Happy_Birthday_9jaflaver.com_.mp3" loop></audio>
+
+<script>
+
+/* OPEN LETTER */
+function openLetter(){
+document.querySelector('.envelope-wrapper').classList.add('open');
+setTimeout(()=>{
+document.querySelector('.envelope-wrapper').style.display='none';
+document.getElementById('mainPage').classList.add('show');
+document.body.style.overflow='auto';
+document.getElementById("bgMusic").play();
+},1200);
+}
+
+/* TYPING EFFECT */
+const message="Thank you for being you. Thank you for filling our lives with so much joy. Thank you for being one of the greatest gifts life ever gave me.";
+let i=0;
+function typeWriter(){
+if(i<message.length){
+document.getElementById("typingText").innerHTML+=message.charAt(i);
+i++;
+setTimeout(typeWriter,50);
+}
+}
+
+
+
+
+
+
+/* SPARKLES */
+for(let i=0;i<40;i++){
+let s=document.createElement("div");
+s.className="sparkle";
+s.style.left=Math.random()*100+"vw";
+s.style.top=Math.random()*100+"vh";
+s.style.animationDuration=(1+Math.random()*3)+"s";
+document.body.appendChild(s);
+}
+
+typeWriter();
+
+</script>
+</body>
+</html>
